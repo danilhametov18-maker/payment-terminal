@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Терминал оплаты</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f172a;
+    font-family:Arial;
+    color:white;
+}
+
+.terminal{
+    width:360px;
+    background:#1e293b;
+    padding:25px;
+    border-radius:25px;
+}
+
+h1{
+    text-align:center;
+    color:#22c55e;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border-radius:12px;
+    border:0;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:#22c55e;
+    border:0;
+    border-radius:12px;
+    color:white;
+    font-size:18px;
+}
+
+#result{
+    text-align:center;
+    margin-top:15px;
+}
+
+.check{
+    font-size:70px;
+    animation:spin 1s;
+}
+
+.confetti{
+    font-size:35px;
+    animation:move 1s infinite;
+}
+
+@keyframes spin{
+    from{
+        transform:rotate(0deg) scale(0);
+    }
+    to{
+        transform:rotate(720deg) scale(1);
+    }
+}
+
+@keyframes move{
+    50%{
+        transform:translateY(-15px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal">
+
+<h1>💳 Терминал</h1>
+
+<input id="name" placeholder="Имя">
+<input id="card" placeholder="Номер карты">
+<input id="sum" placeholder="Сумма">
+
+<button onclick="pay()">Оплатить</button>
+
+<div id="result"></div>
+
+</div>
+
+
+<script>
+function pay(){
+
+let name=document.getElementById("name").value;
+let card=document.getElementById("card").value;
+let sum=document.getElementById("sum").value;
+let result=document.getElementById("result");
+
+if(name=="" || card=="" || sum==""){
+result.innerHTML="❗ Обязательно заполните все поля";
+return;
+}
+
+result.innerHTML=`
+<div class="check">✅</div>
+<h3>Оплата успешна!</h3>
+<div class="confetti">🎉 🎊 🎉 🎊</div>
+`;
+
+}
+</script>
+
+</body>
+</html>
